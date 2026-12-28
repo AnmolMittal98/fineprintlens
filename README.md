@@ -2,6 +2,10 @@
 
 **Read any long contract PDF before you sign — with verified verbatim quotes, plain-English 1-liners, regional norm checks, local privacy scrubbing, and 1-click polite reply drafts.**
 
+### Try It Live (Free — Desktop & Mobile)
+**[https://fineprintlens.onrender.com](https://fineprintlens.onrender.com)**
+*(Tap **Try instant preview** with no API key needed, or paste your own free Google AI Studio key to scan any PDF. Hosted on Render's free tier—first load may take ~25 seconds to wake up.)*
+
 > **Built by [Anmol Mittal](https://github.com/AnmolMittal98)** · Licensed under **GNU AGPL-3.0 with Mandatory Attribution** (see [Credit & License](#credit--license-required) below).
 
 ---

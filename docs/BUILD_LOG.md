@@ -3,8 +3,10 @@
 *Local engineering mirror of `AI Ship Log & Specs` (updated Dec 27, 2026).*
 
 ## Current Status vs. Roadmap
+- **Live Demo**: [https://fineprintlens.onrender.com](https://fineprintlens.onrender.com) (Render Free Tier, BYOK-required + zero-key Instant Preview, mobile/PWA ready)
+- **GitHub Repo**: [https://github.com/AnmolMittal98/fineprintlens](https://github.com/AnmolMittal98/fineprintlens) (GNU AGPL-3.0 + `NOTICE` mandatory attribution, GitHub Actions CI)
 - **Week 1 (Setup & Spec)**: Complete (`AGENTS.md`, `.env`, `.gitignore`, Python 3.13 `.venv`, `pyproject.toml`).
-- **Week 2 Days 1–4 (MVP Build, UI, Eval & Stress-Testing)**: Complete — ahead of schedule!
+- **Week 2 Days 1–5 (MVP Build, UI, Eval, Security Hardening & Live \$0 Deploy)**: **ALL COMPLETE — ahead of schedule!**
   - Core 3-module backend (`pdf_parser.py`, `extractor.py`, `verifier.py`) + `models.py` + `cli.py` + hardened `web.py`.
   - Upgraded features beyond original v1 spec: Local PII Shield (emails, phones, street addresses, SSNs, Indian PANs), Regional Common-Practice / Market-Normality layer with interactive region switcher, everyday 1-line plain-English summaries, local Web Speech read-aloud audio, 1-click **Draft reply** (`Friendly` / `Firm` + concrete suggested redlines), and Apple/Google minimalist quote-first UI (React 19 + Tailwind CSS v4 + Radix UI + Motion + Lucide).
   - Multi-stage `Dockerfile`, `.env.example`, MIT `LICENSE`, and launch-ready `README.md`.
