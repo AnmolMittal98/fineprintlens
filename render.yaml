@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fineprintlens
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLAUSECATCHER_ENV
+        value: production
+      - key: CLAUSECATCHER_BYOK_REQUIRED
+        value: "true"
+      - key: CLAUSECATCHER_TRUST_PROXY
+        value: "true"
+      - key: CLAUSECATCHER_RATE_LIMIT_PER_MIN
+        value: "30"
+      - key: CLAUSECATCHER_FREE_DAILY_QUOTA
+        value: "0"

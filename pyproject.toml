@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clausecatcher"
+version = "0.1.0"
+description = "FinePrintLens — Long-PDF fine-print contract scanner with Gemini 3.5 Flash-Lite structured extraction, regional norm context, and deterministic quote verification."
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Anmol Mittal" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.24.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.0.0",
+    "rapidfuzz>=3.0.0",
+    "python-dotenv>=1.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+fineprintlens = "clausecatcher.cli:main"
+fineprintlens-web = "clausecatcher.web:main"
+clausecatcher = "clausecatcher.cli:main"
+clausecatcher-web = "clausecatcher.web:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+clausecatcher = ["static/*", "static/assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
