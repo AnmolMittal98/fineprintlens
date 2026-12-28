@@ -10,7 +10,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import evaluate  # noqa: E402
-from clausecatcher.models import ClauseFinding, ExtractionResult  # noqa: E402
+from fineprintlens.models import ClauseFinding, ExtractionResult  # noqa: E402
 
 
 def _write_sample_pdf(path: Path, text: str) -> None:

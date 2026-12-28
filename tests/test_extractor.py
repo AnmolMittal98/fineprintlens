@@ -1,11 +1,11 @@
-"""Offline unit tests for clausecatcher.extractor with mocked google-genai client."""
+"""Offline unit tests for fineprintlens.extractor with mocked google-genai client."""
 
 from types import SimpleNamespace
 
 import pytest
 
-from clausecatcher.extractor import DEFAULT_MODEL, build_user_prompt, extract_clauses
-from clausecatcher.models import ClauseFinding, ExtractionResult
+from fineprintlens.extractor import DEFAULT_MODEL, build_user_prompt, extract_clauses
+from fineprintlens.models import ClauseFinding, ExtractionResult
 
 
 class _FakeModelsAPI:
@@ -88,7 +88,7 @@ def test_extract_clauses_falls_back_to_json_text_parsing() -> None:
 def test_extract_clauses_missing_api_key_raises_clear_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("clausecatcher.extractor.load_dotenv", lambda: None)
+    monkeypatch.setattr("fineprintlens.extractor.load_dotenv", lambda: None)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
 
     with pytest.raises(ValueError, match="GEMINI_API_KEY"):

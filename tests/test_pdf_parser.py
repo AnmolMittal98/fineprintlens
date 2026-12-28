@@ -1,4 +1,4 @@
-"""Offline unit tests for clausecatcher.pdf_parser."""
+"""Offline unit tests for fineprintlens.pdf_parser."""
 
 from pathlib import Path
 from types import SimpleNamespace
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pymupdf as fitz
 import pytest
 
-from clausecatcher.pdf_parser import (
+from fineprintlens.pdf_parser import (
     MAX_FILE_SIZE_BYTES,
     MAX_PAGES,
     FileSizeLimitError,

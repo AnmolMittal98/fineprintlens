@@ -1,12 +1,12 @@
-"""Offline unit tests for the ClauseCatcher FastAPI web backend."""
+"""Offline unit tests for the FinePrintLens FastAPI web backend."""
 
 from pathlib import Path
 
 import pymupdf as fitz
 from fastapi.testclient import TestClient
 
-from clausecatcher.models import ClauseFinding, ExtractionResult
-from clausecatcher.web import create_app
+from fineprintlens.models import ClauseFinding, ExtractionResult
+from fineprintlens.web import create_app
 
 
 def _make_pdf_bytes(pages: list[str]) -> bytes:

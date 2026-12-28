@@ -34,10 +34,10 @@ FinePrintLens uses Google's **free** Gemini API tier—you do **not** need a cre
 You can deploy your own private or shareable HTTPS copy in ~2 minutes for **\$0/month**:
 
 #### A. 2-Click Free Deploy on Render.com
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AnmolMittal98/clausecatcher)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AnmolMittal98/fineprintlens)
 
 1. Click **Deploy to Render** above (or go to [render.com](https://render.com) → **New +** → **Blueprint** and paste this GitHub repo URL).
-2. Render automatically reads [render.yaml](render.yaml) and [Dockerfile](Dockerfile) (`Plan: Free`, `CLAUSECATCHER_BYOK_REQUIRED=true`, `CLAUSECATCHER_ENV=production`).
+2. Render automatically reads [render.yaml](render.yaml) and [Dockerfile](Dockerfile) (`Plan: Free`, `FINEPRINTLENS_BYOK_REQUIRED=true`, `FINEPRINTLENS_ENV=production`).
 3. Click **Apply** and wait ~2 minutes. Open your new `https://....onrender.com` link on your phone or laptop!
 4. Tap **Try instant preview (no key needed)** to explore immediately, or paste your free Gemini key to scan any PDF. *(On phones, you can tap **Share → Add to Home Screen** to use it like an app!)*
 
@@ -60,14 +60,14 @@ If you just want to run FinePrintLens privately on your Mac or Windows laptop wi
    ```zsh
    python3 -m venv .venv
    .venv/bin/pip install -e .
-   .venv/bin/python -m clausecatcher.web
+   .venv/bin/python -m fineprintlens.web
    ```
 
    **On Windows (PowerShell):**
    ```powershell
    python -m venv .venv
    .venv\Scripts\pip install -e .
-   .venv\Scripts\python -m clausecatcher.web
+   .venv\Scripts\python -m fineprintlens.web
    ```
 
 5. **Open in your browser**: Go to **[http://127.0.0.1:8000](http://127.0.0.1:8000)**, paste your free Gemini key in the top box (or save `GEMINI_API_KEY=your_key` in a `.env` file inside the folder), and drop in any PDF!
@@ -101,8 +101,8 @@ Tested across 4 synthetic trap/adversarial contracts and a real 46-page travel i
 
 ### Developer Quickstart
 ```zsh
-git clone https://github.com/AnmolMittal98/clausecatcher.git
-cd clausecatcher
+git clone https://github.com/AnmolMittal98/fineprintlens.git
+cd fineprintlens
 python3.11 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 cp .env.example .env
@@ -111,10 +111,10 @@ cp .env.example .env
 .venv/bin/pytest -v
 
 # Run CLI scan with optional region context
-.venv/bin/python -m clausecatcher.cli samples/sample_apartment_lease.pdf --region "Illinois, USA"
+.venv/bin/python -m fineprintlens.cli samples/sample_apartment_lease.pdf --region "Illinois, USA"
 
-# Run local Web UI (uses .env locally, or set CLAUSECATCHER_BYOK_REQUIRED=true for hosted BYOK mode)
-.venv/bin/python -m clausecatcher.web
+# Run local Web UI (uses .env locally, or set FINEPRINTLENS_BYOK_REQUIRED=true for hosted BYOK mode)
+.venv/bin/python -m fineprintlens.web
 
 # Rebuild frontend after editing frontend/src/
 cd frontend && npm install && npm run build
@@ -125,7 +125,7 @@ cd frontend && npm install && npm run build
 docker build -t fineprintlens .
 docker run -p 8000:8000 fineprintlens
 ```
-Optional launch free-pool env vars (see [.env.example](.env.example)): set `CLAUSECATCHER_FREE_DAILY_QUOTA=25` and `CLAUSECATCHER_FREE_PER_IP_PER_DAY=2` alongside `GEMINI_API_KEY` if you want to give visitors a hard-capped pool of free daily scans before seamlessly prompting for BYOK.
+Optional launch free-pool env vars (see [.env.example](.env.example)): set `FINEPRINTLENS_FREE_DAILY_QUOTA=25` and `FINEPRINTLENS_FREE_PER_IP_PER_DAY=2` alongside `GEMINI_API_KEY` if you want to give visitors a hard-capped pool of free daily scans before seamlessly prompting for BYOK.
 
 ---
 

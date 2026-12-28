@@ -1,4 +1,4 @@
-"""Pydantic data models for ClauseCatcher extraction and verification."""
+"""Pydantic data models for FinePrintLens extraction and verification."""
 
 from typing import Literal
 

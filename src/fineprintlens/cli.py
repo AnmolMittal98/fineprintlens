@@ -1,4 +1,4 @@
-"""Command-line interface for ClauseCatcher."""
+"""Command-line interface for FinePrintLens."""
 
 from __future__ import annotations
 
@@ -8,10 +8,10 @@ from pathlib import Path
 
 from google.genai import errors as genai_errors
 
-from clausecatcher.extractor import extract_clauses
-from clausecatcher.models import ScanReport, VerifiedFinding
-from clausecatcher.pdf_parser import PDFParserError, parse_pdf
-from clausecatcher.verifier import verify_extraction
+from fineprintlens.extractor import extract_clauses
+from fineprintlens.models import ScanReport, VerifiedFinding
+from fineprintlens.pdf_parser import PDFParserError, parse_pdf
+from fineprintlens.verifier import verify_extraction
 
 
 def scan_pdf(
@@ -121,7 +121,7 @@ def format_report(report: ScanReport) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="clausecatcher",
+        prog="fineprintlens",
         description="Scan a multi-page PDF contract for risky fine-print clauses.",
     )
     parser.add_argument("pdf_path", help="Path to the PDF contract file to scan.")

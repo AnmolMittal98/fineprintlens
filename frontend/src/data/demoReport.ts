@@ -2,7 +2,7 @@ import type { WebScanResponse } from "@/types";
 
 /**
  * Zero-key instant interactive preview report for Substack / GitHub visitors.
- * Lets anyone experience the full ClauseCatcher UX before pasting their own free Gemini key.
+ * Lets anyone experience the full FinePrintLens UX before pasting their own free Gemini key.
  */
 export const DEMO_PREVIEW_REPORT: WebScanResponse = {
   filename: "sample_apartment_lease.pdf",

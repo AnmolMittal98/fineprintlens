@@ -5,13 +5,13 @@ services:
     plan: free
     healthCheckPath: /api/health
     envVars:
-      - key: CLAUSECATCHER_ENV
+      - key: FINEPRINTLENS_ENV
         value: production
-      - key: CLAUSECATCHER_BYOK_REQUIRED
+      - key: FINEPRINTLENS_BYOK_REQUIRED
         value: "true"
-      - key: CLAUSECATCHER_TRUST_PROXY
+      - key: FINEPRINTLENS_TRUST_PROXY
         value: "true"
-      - key: CLAUSECATCHER_RATE_LIMIT_PER_MIN
+      - key: FINEPRINTLENS_RATE_LIMIT_PER_MIN
         value: "30"
-      - key: CLAUSECATCHER_FREE_DAILY_QUOTA
+      - key: FINEPRINTLENS_FREE_DAILY_QUOTA
         value: "0"

@@ -1,4 +1,4 @@
-"""Generate 3 realistic multi-page sample contract PDFs for ClauseCatcher."""
+"""Generate realistic multi-page sample contract PDFs for FinePrintLens."""
 
 from __future__ import annotations
 

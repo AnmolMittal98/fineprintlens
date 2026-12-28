@@ -1,4 +1,4 @@
-"""Production-hardened FastAPI web server for ClauseCatcher."""
+"""Production-hardened FastAPI web server for FinePrintLens."""
 
 from __future__ import annotations
 
@@ -17,16 +17,16 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from google.genai import errors as genai_errors
 
-from clausecatcher.extractor import DEFAULT_MODEL, extract_clauses
-from clausecatcher.models import ExtractionResult, ScanReport
-from clausecatcher.pdf_parser import (
+from fineprintlens.extractor import DEFAULT_MODEL, extract_clauses
+from fineprintlens.models import ExtractionResult, ScanReport
+from fineprintlens.pdf_parser import (
     MAX_FILE_SIZE_BYTES,
     FileSizeLimitError,
     PDFParserError,
     parse_pdf,
     parse_pdf_bytes,
 )
-from clausecatcher.verifier import verify_extraction
+from fineprintlens.verifier import verify_extraction
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEFAULT_SAMPLES_DIR = Path(__file__).resolve().parent.parent.parent / "samples"
@@ -230,34 +230,34 @@ def create_app(
     free_daily_quota: int | None = None,
     free_per_ip_per_day: int | None = None,
 ) -> FastAPI:
-    """Create and configure the ClauseCatcher FastAPI application."""
+    """Create and configure the FinePrintLens FastAPI application."""
     resolved_samples_dir = (samples_dir or DEFAULT_SAMPLES_DIR).resolve()
     configured_limit = (
         rate_limit_per_min
         if rate_limit_per_min is not None
-        else int(os.getenv("CLAUSECATCHER_RATE_LIMIT_PER_MIN", "30"))
+        else int(os.getenv("FINEPRINTLENS_RATE_LIMIT_PER_MIN", "30"))
     )
     require_byok = (
         byok_required
         if byok_required is not None
-        else _env_bool("CLAUSECATCHER_BYOK_REQUIRED", default=False)
+        else _env_bool("FINEPRINTLENS_BYOK_REQUIRED", default=False)
     )
     is_prod = (
         production_mode
         if production_mode is not None
-        else os.getenv("CLAUSECATCHER_ENV", "").strip().lower() == "production"
+        else os.getenv("FINEPRINTLENS_ENV", "").strip().lower() == "production"
     )
     daily_free_cap = (
         free_daily_quota
         if free_daily_quota is not None
-        else int(os.getenv("CLAUSECATCHER_FREE_DAILY_QUOTA", "0"))
+        else int(os.getenv("FINEPRINTLENS_FREE_DAILY_QUOTA", "0"))
     )
     per_ip_free_cap = (
         free_per_ip_per_day
         if free_per_ip_per_day is not None
-        else int(os.getenv("CLAUSECATCHER_FREE_PER_IP_PER_DAY", "2"))
+        else int(os.getenv("FINEPRINTLENS_FREE_PER_IP_PER_DAY", "2"))
     )
-    trust_proxy = _env_bool("CLAUSECATCHER_TRUST_PROXY", default=False)
+    trust_proxy = _env_bool("FINEPRINTLENS_TRUST_PROXY", default=False)
     limiter = _InMemoryRateLimiter(configured_limit)
     free_quota = _DailyFreeQuota(daily_free_cap, per_ip_free_cap)
 
@@ -495,7 +495,7 @@ app = create_app()
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the ClauseCatcher local web UI.")
+    parser = argparse.ArgumentParser(description="Run the FinePrintLens local web UI.")
     parser.add_argument(
         "--host",
         default=os.getenv("HOST", "127.0.0.1"),
@@ -511,7 +511,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     uvicorn.run(
-        "clausecatcher.web:app",
+        "fineprintlens.web:app",
         host=args.host,
         port=args.port,
         reload=args.reload,

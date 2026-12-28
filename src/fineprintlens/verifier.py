@@ -7,7 +7,7 @@ import unicodedata
 
 from rapidfuzz import fuzz
 
-from clausecatcher.models import (
+from fineprintlens.models import (
     ClauseFinding,
     ExtractionResult,
     ParsedDocument,

@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "clausecatcher"
+name = "fineprintlens"
 version = "0.1.0"
 description = "FinePrintLens — Long-PDF fine-print contract scanner with Gemini 3.5 Flash-Lite structured extraction, regional norm context, and deterministic quote verification."
 readme = "README.md"
@@ -28,10 +28,8 @@ dev = [
 ]
 
 [project.scripts]
-fineprintlens = "clausecatcher.cli:main"
-fineprintlens-web = "clausecatcher.web:main"
-clausecatcher = "clausecatcher.cli:main"
-clausecatcher-web = "clausecatcher.web:main"
+fineprintlens = "fineprintlens.cli:main"
+fineprintlens-web = "fineprintlens.web:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -40,7 +38,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-clausecatcher = ["static/*", "static/assets/*"]
+fineprintlens = ["static/*", "static/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

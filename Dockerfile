@@ -12,10 +12,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     HOST=0.0.0.0 \
     PORT=8000 \
-    CLAUSECATCHER_ENV=production \
-    CLAUSECATCHER_BYOK_REQUIRED=true \
-    CLAUSECATCHER_TRUST_PROXY=true \
-    CLAUSECATCHER_RATE_LIMIT_PER_MIN=30
+    FINEPRINTLENS_ENV=production \
+    FINEPRINTLENS_BYOK_REQUIRED=true \
+    FINEPRINTLENS_TRUST_PROXY=true \
+    FINEPRINTLENS_RATE_LIMIT_PER_MIN=30
 
 RUN useradd --create-home --shell /usr/sbin/nologin appuser
 
@@ -23,10 +23,10 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
 COPY samples/sample_*.pdf ./samples/
-COPY --from=frontend-builder /app/src/clausecatcher/static ./src/clausecatcher/static
+COPY --from=frontend-builder /app/src/fineprintlens/static ./src/fineprintlens/static
 
 RUN pip install --no-cache-dir . && chown -R appuser:appuser /app
 
 USER appuser
 EXPOSE 8000
-CMD ["sh", "-c", "python -m clausecatcher.web --host ${HOST} --port ${PORT}"]
+CMD ["sh", "-c", "python -m fineprintlens.web --host ${HOST} --port ${PORT}"]

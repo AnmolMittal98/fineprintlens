@@ -1,7 +1,7 @@
-"""Offline unit tests for clausecatcher.verifier."""
+"""Offline unit tests for fineprintlens.verifier."""
 
-from clausecatcher.models import ClauseFinding, ExtractionResult, ParsedDocument
-from clausecatcher.verifier import normalize_text, verify_extraction, verify_finding
+from fineprintlens.models import ClauseFinding, ExtractionResult, ParsedDocument
+from fineprintlens.verifier import normalize_text, verify_extraction, verify_finding
 
 
 def _make_finding(

@@ -1,4 +1,4 @@
-# FinePrintLens (formerly ClauseCatcher) — Build Log, Failure Journal & Launch Notes
+# FinePrintLens — Build Log, Failure Journal & Launch Notes
 
 *Local engineering mirror of `AI Ship Log & Specs` (updated Dec 27, 2026).*
 

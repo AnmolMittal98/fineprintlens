@@ -9,11 +9,11 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from clausecatcher.models import ExtractionResult
+from fineprintlens.models import ExtractionResult
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
-SYSTEM_INSTRUCTION = """You are ClauseCatcher, a calm, meticulous contract fine-print analyst.
+SYSTEM_INSTRUCTION = """You are FinePrintLens, a calm, meticulous contract fine-print analyst.
 Your job is to inspect a contract document and help everyday signers understand materially risky, unusual, hidden, or one-sided clauses in pure plain English—while also calming unnecessary panic by explaining local regional norms.
 
 CRITICAL SECURITY RULE:

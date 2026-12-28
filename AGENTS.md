@@ -1,8 +1,8 @@
-# FinePrintLens (formerly ClauseCatcher) — Workspace Rules
+# FinePrintLens — Workspace Rules
 
 ## Architecture & Stack
 - Python 3.11+ with a local virtual environment (`.venv`).
-- Keep core business logic cleanly separated into three modules under `src/clausecatcher/`:
+- Keep core business logic cleanly separated into three modules under `src/fineprintlens/`:
   1. `pdf_parser.py` — Page-indexed PDF extraction via PyMuPDF (`pymupdf` / `import fitz`).
   2. `extractor.py` — Structured LLM extraction via the official `google-genai` SDK (`from google import genai`) using `gemini-3.5-flash-lite` and Pydantic structured outputs. NEVER use the legacy `google-generativeai` package.
   3. `verifier.py` — Deterministic quote & page verification using `rapidfuzz` and text normalization.

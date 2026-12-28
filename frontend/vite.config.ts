@@ -11,7 +11,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: path.resolve(__dirname, "../src/clausecatcher/static"),
+    outDir: path.resolve(__dirname, "../src/fineprintlens/static"),
     emptyOutDir: true,
   },
   server: {

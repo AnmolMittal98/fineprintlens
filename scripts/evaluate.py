@@ -1,4 +1,4 @@
-"""Evaluation harness for ClauseCatcher across synthetic and real-world contracts."""
+"""Evaluation harness for FinePrintLens across synthetic and real-world contracts."""
 
 from __future__ import annotations
 
@@ -10,10 +10,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable
 
-from clausecatcher.extractor import extract_clauses
-from clausecatcher.models import ExtractionResult, ScanReport
-from clausecatcher.pdf_parser import parse_pdf
-from clausecatcher.verifier import verify_extraction
+from fineprintlens.extractor import extract_clauses
+from fineprintlens.models import ExtractionResult, ScanReport
+from fineprintlens.pdf_parser import parse_pdf
+from fineprintlens.verifier import verify_extraction
 
 SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
 
@@ -153,7 +153,7 @@ def run_evaluation(
     model: str | None = None,
     extractor_fn: Callable[[str], ExtractionResult] | None = None,
 ) -> list[ContractEvalResult]:
-    """Run ClauseCatcher across all available benchmark contracts in `samples_dir`."""
+    """Run FinePrintLens across all available benchmark contracts in `samples_dir`."""
     results: list[ContractEvalResult] = []
 
     for exp in expectations:
@@ -182,7 +182,7 @@ def format_summary(results: list[ContractEvalResult]) -> str:
 
     lines = [
         "=" * 92,
-        "ClauseCatcher Evaluation Benchmark",
+        "FinePrintLens Evaluation Benchmark",
         "=" * 92,
         f"{'Contract':<34} {'Pages':>5} {'Found':>5} {'Ground':>8} {'Recall':>8} {'Time':>6}  {'Status'}",
         "-" * 92,
@@ -209,7 +209,7 @@ def format_summary(results: list[ContractEvalResult]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the ClauseCatcher evaluation suite.")
+    parser = argparse.ArgumentParser(description="Run the FinePrintLens evaluation suite.")
     parser.add_argument(
         "--samples-dir",
         type=Path,

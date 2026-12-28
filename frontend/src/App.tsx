@@ -91,8 +91,8 @@ const SAMPLE_ITEMS: Record<
   },
 };
 
-const BYOK_STORAGE_KEY = "clausecatcher_gemini_key_session";
-const BYOK_LOCAL_STORAGE_KEY = "clausecatcher_gemini_key_device";
+const BYOK_STORAGE_KEY = "fineprintlens_gemini_key_session";
+const BYOK_LOCAL_STORAGE_KEY = "fineprintlens_gemini_key_device";
 
 /**
  * Pure React JSX highlighter (ZERO dangerouslySetInnerHTML — prevents DOM XSS).
@@ -1344,7 +1344,7 @@ export default function App() {
           </a>{" "}
           ·{" "}
           <a
-            href="https://github.com/AnmolMittal98/clausecatcher"
+            href="https://github.com/AnmolMittal98/fineprintlens"
             target="_blank"
             rel="noreferrer"
             className="font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] hover:underline"

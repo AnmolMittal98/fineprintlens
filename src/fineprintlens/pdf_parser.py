@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pymupdf as fitz
 
-from clausecatcher.models import ParsedDocument
+from fineprintlens.models import ParsedDocument
 
 MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB
 MAX_PAGES = 100

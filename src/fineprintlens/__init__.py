@@ -1,6 +1,6 @@
-"""ClauseCatcher — Long-PDF fine-print contract scanner."""
+"""FinePrintLens — Long-PDF fine-print contract scanner."""
 
-from clausecatcher.models import (
+from fineprintlens.models import (
     ClauseFinding,
     ExtractionResult,
     ParsedDocument,
