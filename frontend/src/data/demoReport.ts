@@ -1,7 +1,7 @@
 import type { WebScanResponse } from "@/types";
 
 /**
- * Zero-key instant interactive preview report for Substack / GitHub visitors.
+ * Zero-key instant interactive preview report for public and GitHub visitors.
  * Lets anyone experience the full FinePrintLens UX before pasting their own free Gemini key.
  */
 export const DEMO_PREVIEW_REPORT: WebScanResponse = {

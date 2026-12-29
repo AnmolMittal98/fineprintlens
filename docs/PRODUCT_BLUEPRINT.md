@@ -14,4 +14,4 @@
 ## 3. Low-Cost Hosting (Ready via `Dockerfile`)
 - Single multi-stage container (`node:22-slim` Vite build → `python:3.12-slim` FastAPI/Uvicorn on `$PORT`).
 - Deploy to **Google Cloud Run** or **Fly.io** (scale-to-zero, 512 MB RAM, ~\$0–\$5/mo idle).
-- Built-in **BYOK `X-Gemini-Api-Key`** header + per-IP rate limiting keeps public demo costs bounded during viral Substack/LinkedIn spikes.
+- Built-in **BYOK `X-Gemini-Api-Key`** header + per-IP rate limiting keeps public demo costs bounded during public traffic spikes.

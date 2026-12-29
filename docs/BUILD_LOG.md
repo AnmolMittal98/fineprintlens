@@ -12,7 +12,7 @@
   - Multi-stage `Dockerfile`, `.env.example`, MIT `LICENSE`, and launch-ready `README.md`.
   - **29/29 offline `pytest` unit tests passing**; **5/5 live benchmark contracts passing** (`100.0%` Avg Grounding, `100.0%` Avg Topic Recall).
 
-## Build Log & Real Failure Journal (Substack Material)
+## Build Log & Real Failure Journal
 
 | Date | What Shipped | What Broke (LLM / PDF / Edge Case) | Fix & Before/After Result |
 | :--- | :--- | :--- | :--- |
@@ -22,8 +22,8 @@
 | Dec 27, 2026 | Local PII Shield + Web Security Hardening | Initial `web.py` buffered full uploads in memory before enforcing 10 MB, accepted unvalidated model names, and lacked rate limiting/security headers. | Added 256 KB stream-capped upload reader (`HTTP 413`), strict `ALLOWED_MODELS` check (`HTTP 400`), in-memory per-IP rate limiter (`HTTP 429`), security headers, BYOK `X-Gemini-Api-Key` header, and local regex scrubbing for emails/phones/addresses/SSN/PAN. |
 | Dec 27, 2026 | Minimalist Editorial UI + Regional Norm Layer | First two UI passes felt "AI dashboard-like" (pill soup, donut gauges, explanation shown *before* the actual offending quote). | Rebuilt with React + Tailwind v4 + Radix UI + Motion into a calm Apple/Google editorial layout: **Verbatim Quote first → Everyday 1-line English second → Local Regional Norm third → Suggested Response disclosure**, plus macOS Segmented Control and hairline page scrubber. |
 
-## Ready-to-Publish Substack & LinkedIn Angles
-- **Substack Build Log #1**: *"Why I Built a Zero-Hallucination PDF Contract Scanner (and the 5 Real Bugs That Broke Along the Way)"*
+## Engineering Case-Study Highlights
+- **Build Log Summary**: *"Why I Built a Zero-Hallucination PDF Contract Scanner (and the 5 Real Bugs That Broke Along the Way)"*
   1. Why generic ChatGPT PDF uploads fail (hallucinated quotes, leaked personal PII, panicking over normal local boilerplate).
   2. The 3-file auditable architecture (`pdf_parser.py` + `extractor.py` + `verifier.py`) + real failure stories from the table above (`partial_ratio` short-page trap, `gemini-2.5-flash` 404 retirement, `</contract_document>` prompt-injection breakout).
   3. The regional norm insight: why telling a signer *"this is common in Illinois / Delhi / Kerala"* reduces anxiety better than crying wolf on every clause.
